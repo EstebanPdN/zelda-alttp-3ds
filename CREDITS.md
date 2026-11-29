@@ -117,6 +117,7 @@ the original authors' licenses or permissions.
 | Japanese game text and font | Official Super Famicom release, Nintendo. |
 | Japanese menu font | PixelMplus 10 and 12, Itou Hiroki; M+ bitmap fonts, Copyright (C) 2002-2013 M+ FONTS PROJECT, free to use, copy and distribute with or without modification, provided "as is" without warranty. |
 | Simplified Chinese game text and font | LinkFish (@LinkFish1) — `tables/dialogue_cn.txt` and the 16x16 font of the translation; port, pack tooling and UI strings by frilxy. |
+| Korean game text and font | Korean translation carried by this fork, built on the Chinese pack's layout; its Hangul dialogue glyphs are drawn from [Galmuri9](https://github.com/quiple/galmuri) by Lee Minseo (SIL Open Font License 1.1, notice in `platform/3ds/romfs/licenses/Galmuri-OFL.txt`). |
 
 See [language provenance](platform/3ds/romfs/languages/README.md) for the
 specific patch versions and the local extraction workflow. Thank you also to
@@ -189,6 +190,6 @@ Thank you as well to the upstream contributors and people whose feedback reaches
 this project outside GitHub. Original authorship, license notices and credits
 inside each component or mod remain authoritative.
 
-## Chinese UI font notices
+## Chinese and Korean UI font notices
 
-The baked Chinese menu glyph subset uses [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font) by TakWolf and contributors at 10/12 pixels and [GNU Unifont 18.0.01](https://unifoundry.com/unifont/index.html) by its credited authors at 16 pixels. These glyph subsets retain the SIL Open Font License 1.1. Copyright and license notices are included in `platform/3ds/romfs/licenses/` and in the packaged RomFS. The in-game translation font is credited separately to LinkFish above.
+The baked Chinese and Korean menu glyph subset uses [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font) by TakWolf and contributors at 10/12 pixels and [GNU Unifont 18.0.01](https://unifoundry.com/unifont/index.html) by its credited authors at 16 pixels. These glyph subsets retain the SIL Open Font License 1.1. Copyright and license notices are included in `platform/3ds/romfs/licenses/` and in the packaged RomFS. The in-game translation font is credited separately to LinkFish above.

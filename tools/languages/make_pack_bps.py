@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Make the Chinese language patch from the prebuilt language pack.
+"""Make a language patch (Chinese, Korean) from a prebuilt language pack.
 
 The other languages are ROM patches: a BPS that turns the USA cartridge into a
-translated one, whose text the console then reads. Chinese is not a ROM hack -
-its text is glyph indices plus a 16x16 font, which the cartridge's own text
-engine cannot draw - so the cartridge it needs is the USA ROM with the finished
-pack appended:
+translated one, whose text the console then reads. Chinese and Korean are not
+ROM hacks - their text is glyph indices plus a 16x16 font, which the
+cartridge's own text engine cannot draw - so the cartridge they need is the USA
+ROM with the finished pack appended:
 
     0 .. 0x100000    the USA cartridge, untouched
     then             the pack ('ZCNB', dialogue block, font block)
@@ -13,7 +13,7 @@ pack appended:
 
 The port never runs that cartridge: it reads the pack back out of it (see
 CartridgePack in platform/3ds/source/platform_3ds.c), which is the same data a
-pack-only build ships in romfs. That makes the Chinese translation a patch the
+pack-only build ships in romfs. That makes these translations patches the
 language selector can carry, like every other language.
 
 The patch is one SourceRead over the cartridge plus one TargetRead of the
@@ -23,8 +23,8 @@ upstream language patches were made against), so the console refuses it for any
 other ROM.
 
 Usage:
-  python3 make_zh_bps.py platform/3ds/romfs/languages/zh.bin zh.bps
-  python3 make_zh_bps.py zh.bin zh.bps --rom zelda3.sfc    # apply and verify
+  python3 make_pack_bps.py platform/3ds/romfs/languages/zh.bin zh.bps
+  python3 make_pack_bps.py ko.bin ko.bps --rom zelda3.sfc  # apply and verify
 
 --rom checks the patch against a local USA cartridge: its CRC32 must be the
 recorded one, and applying the patch must reproduce the appended tail.
