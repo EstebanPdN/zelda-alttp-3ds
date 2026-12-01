@@ -116,9 +116,6 @@ sdmc:/3ds/Zelda 3DS/
 Place a legally obtained USA, unheadered ROM there. The preferred filename is
 `zelda3.sfc`, but the setup also accepts other `.sfc` or `.smc` filenames.
 
-On first launch, press A to validate the ROM and extract the assets. The ROM is
-read locally and is never copied into the CIA.
-
 Audio requires:
 
 ```text
