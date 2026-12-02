@@ -2,7 +2,7 @@
 // setup and updater views). The game's dialogue is a separate thing: it comes
 // from the ROM and is picked with `Language =` in zelda3.ini.
 //
-// UTF-8 Latin, Cyrillic, Japanese and Chinese text uses the Python-generated native pixel fonts.
+// UTF-8 Latin, Cyrillic, Japanese, Chinese and Korean text uses the Python-generated native pixel fonts.
 #pragma once
 
 enum UiLanguage {
@@ -14,6 +14,9 @@ enum UiLanguage {
   // platform/linux/ui_font_cjk.h); it is last so the other languages keep
   // their values.
   kUiLanguage_Chinese,
+  // Korean Hangul shares the Chinese glyph tables; it follows Chinese for the
+  // same reason.
+  kUiLanguage_Korean,
   kUiLanguageCount,
 };
 

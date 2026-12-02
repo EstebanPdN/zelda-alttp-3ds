@@ -153,13 +153,20 @@ static inline int UiFontNoLineStart(const char *text) {
   return 0;
 }
 // Wrapping: an ASCII or full-width space is a break; Japanese breaks anywhere otherwise,
-// but a clause break made with a full-width space is kept.
+// but a clause break made with a full-width space is kept. Korean separates its
+// words with spaces, so a Hangul syllable keeps the last space like Latin text.
 static inline int UiFontIsWideSpace(const char *p) {
   return (unsigned char)p[0]==0xe3 && (unsigned char)p[1]==0x80 && (unsigned char)p[2]==0x80;
 }
+static inline int UiFontIsHangul(const char *p) {
+  const unsigned char *b=(const unsigned char *)p;
+  if ((b[0]&0xf0)!=0xe0 || (b[1]&0xc0)!=0x80 || (b[2]&0xc0)!=0x80) return 0;
+  unsigned cp=((b[0]&15u)<<12)|((b[1]&63u)<<6)|(b[2]&63u);
+  return cp>=0xac00 && cp<=0xd7a3;
+}
 static inline const char *UiFontBreakAt(const char *p, const char *last) {
   if (*p==' ' || UiFontIsWideSpace(p)) return p;
-  return (unsigned char)*p>=0xe0 && last && *last==' ' ? NULL : last;
+  return (unsigned char)*p>=0xe0 && !UiFontIsHangul(p) && last && *last==' ' ? NULL : last;
 }
 // A line must not begin with closing punctuation; Chinese keeps its marks with
 // the character before them, like Japanese.

@@ -27,6 +27,8 @@ static const GameLanguage kGameLanguages[] = {
   // A Chinese cartridge does not exist; the pack carries its text and its
   // 16x16 glyphs, and zh.bps dresses it as the cartridge the extractor reads.
   { "zh", kUiLanguage_Chinese,    "简体中文",   "romfs:/languages/zh.bps", "romfs:/languages/zh.bin" },
+  // Korean is built the same way: its pack carries Hangul as 16x16 glyphs.
+  { "ko", kUiLanguage_Korean,     "한국어",     "romfs:/languages/ko.bps", "romfs:/languages/ko.bin" },
 };
 
 enum {
@@ -70,4 +72,7 @@ static const char *const kLanguageSelectorText[kGameLanguageCount][kSelCount] = 
   { "语言", "按 A 选择", "按 START 退出", "按 Y 查看模组",
     "准备中...", "未找到 USA ROM", "请复制到 /3DS/ZELDA 3DS/",
     "暂不可用", "准备失败" },
+  { "언어", "A로 선택", "START로 종료", "Y로 MOD 보기",
+    "준비 중...", "USA ROM이 없습니다", "/3DS/ZELDA 3DS/에 복사하세요",
+    "아직 쓸 수 없습니다", "준비에 실패했습니다" },
 };

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the Chinese patch and the reader that takes the pack back out of it.
 
-make_zh_bps.py writes a BPS whose cartridge is the USA ROM followed by the
+make_pack_bps.py writes a BPS whose cartridge is the USA ROM followed by the
 language pack; platform_3ds.c's CartridgePack() finds the pack again. Neither
 side is much use if the other drifts, so this runs the real generator on a
 synthetic pack, decodes the patch with the CRC checks ApplyBps makes, and
@@ -15,7 +15,7 @@ import zlib
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[3]
-generator = root / 'tools/languages/make_zh_bps.py'
+generator = root / 'tools/languages/make_pack_bps.py'
 source = (root / 'platform/3ds/source/platform_3ds.c').read_text()
 
 # The headerless USA cartridge the shipped patch is made against.
