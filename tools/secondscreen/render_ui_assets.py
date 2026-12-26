@@ -1,12 +1,23 @@
+import argparse
 import sys, os, json
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Build UI textures with the upstream asset tools.")
+parser.add_argument("rom", help="Path to your local input")
+parser.add_argument("output", help="Existing output directory")
+parser.add_argument("marker", type=Path, help="Path to your local marker PNG")
+args = parser.parse_args()
+if not args.marker.is_file():
+    parser.error("The marker PNG is missing")
+
 sys.path.insert(0, '.')
 import util, sprite_sheets
 from util import get_words
 from PIL import Image
 import numpy as np
 
-util.load_rom(sys.argv[1])
-OUT = sys.argv[2]
+util.load_rom(args.rom)
+OUT = args.output
 
 # ---- letter glyphs A-Z from HUD sheet 105 (tiles 0x150-0x169) ----
 sheets = []
@@ -36,7 +47,7 @@ Image.fromarray(sheet).save(os.path.join(OUT,'letters.png'))
 json.dump({'cols':16,'cell':8,'map':man}, open(os.path.join(OUT,'letters.json'),'w'))
 
 # ---- link face marker (from screenshot slice) ----
-face = Image.open('/home/sam/.claude/jobs/4c2630b6/tmp/marker_sprite.png')
+face = Image.open(args.marker)
 face = face.resize((32,32), Image.NEAREST)
 face.save(os.path.join(OUT,'linkface.png'))
 

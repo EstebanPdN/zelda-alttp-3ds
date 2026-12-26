@@ -15,3 +15,9 @@ jobs:
         run: |
           python3 scripts/check-repository.py
           git diff --check
+      - name: Verify committed second-screen tables
+        run: |
+          python3 tools/secondscreen/gen_tables.py
+          git diff --exit-code -- engine/src/second_screen_tables.h
+      - name: Exercise autosave recovery
+        run: python3 platform/3ds/tests/run_autosave_recovery_test.py

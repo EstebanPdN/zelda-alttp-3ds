@@ -127,33 +127,15 @@ Luma3DS can create this file from the console's own firmware through Rosalina's
 
 ## Releases
 
-Every GitHub release includes:
+[Stable v4.1](https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.1) · [Experimental v4.2-E2](https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.2-E2) · [Changelog](CHANGELOG.md)
 
-- installable CIA
-- Homebrew Launcher 3DSX
-- QR code for scanning the CIA URL from FBI on a 3DS
-
-GitHub supplies automatic source-code archives for each tag.
-The release page shows the QR code, a short changelog and bug-report instructions.
-Detailed development notes are preserved inside the source snapshot.
-
-Latest stable release: [v4.1](https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.1)
-
-See [CHANGELOG.md](CHANGELOG.md) for the changes since v2.8.
-
-## Bug reports
-
-Press `L + R + A` while the issue is visible and attach the resulting dump from:
-
-`sdmc:/3ds/Zelda 3DS/dumps/`
+The v4.1 release includes a CIA, a 3DSX, checksums and an FBI QR code.
 
 ## Documentation
 
-- [Repository map and maintenance conventions](docs/REPOSITORY.md)
-
-
 | Guide | Purpose |
 | --- | --- |
+| [Repository map](docs/REPOSITORY.md) | Source layout and maintenance conventions. |
 | [3DS controls and diagnostics](platform/3ds/README.md) | Platform setup, input and bug-report captures. |
 | [Updates](#updates) | Channels, release notes, installation and restart behavior. |
 | [Building](#building) | Toolchain, SDL2 source and CIA packaging. |
@@ -172,11 +154,11 @@ Requirements:
 Build:
 
 ```sh
-chmod +x platform/3ds/build.sh
 platform/3ds/build.sh
 ```
 
-The script builds the 3DSX and CIA under `build-3ds/game/`.
+The script writes `zelda3-3ds.3dsx` to `build-3ds/game/`. Set `MAKEROM` and
+`BANNERTOOL` to the corresponding executables to build the CIA as well.
 
 ## License and legal notice
 
@@ -225,12 +207,18 @@ remain protected from SDL viewport transforms. The last 32 touch selections
 are included in diagnostic dumps. Use the FBI QR if touch controls prevent
 opening Update.
 
+<a id="bug-reports"></a>
+
 ## Community and bug reports
 
 [Join the project Discord](https://discord.com/servers/esteban-s-forge-1533248895663210506) for updates, testing,
 suggestions and support. Use [GitHub issues](https://github.com/EstebanPdN/zelda-alttp-3ds/issues)
 for reproducible reports, including your version, console model and steps to
-reproduce the problem. Review diagnostic captures before sharing them.
+reproduce the problem.
+
+Press `L + R + A` while the issue is visible. Captures go to
+`sdmc:/3ds/Zelda 3DS/dumps/`. They include memory and a loadable game state.
+Keep full dumps private. Review screenshots and logs before sharing them.
 
 ---
 
