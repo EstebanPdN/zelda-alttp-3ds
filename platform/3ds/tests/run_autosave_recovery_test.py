@@ -39,6 +39,6 @@ int main(void) {
 '''
 with tempfile.TemporaryDirectory(prefix='alttp-autosave-') as directory:
     p=Path(directory);(p/'test.c').write_text(code)
-    subprocess.run(['cc','-O1','-fsanitize=address,undefined','-I'+str(root/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
+    subprocess.run(['cc','-O1','-fsanitize=address,undefined','-iquote',str(root/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
     subprocess.run([str(p/'test')],stdout=subprocess.PIPE,check=True)
     print('PASS production autosave recovery: 28 modules x auto/manual slots, save and replay')
