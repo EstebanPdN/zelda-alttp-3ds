@@ -67,5 +67,5 @@ int main(void){
 '''
 with tempfile.TemporaryDirectory()as t:
  p=Path(t);(p/'test.c').write_text(code)
- subprocess.run(['cc','-O1','-fsanitize=address,undefined','-I'+str(r/'platform/3ds/source'),'-I'+str(r/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
+ subprocess.run(['cc','-O1','-fsanitize=address,undefined','-I'+str(r/'platform/3ds/source'),'-iquote',str(r/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
  subprocess.run([str(p/'test')],cwd=t,check=True)

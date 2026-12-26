@@ -43,5 +43,5 @@ int main(void) {
 '''
 with tempfile.TemporaryDirectory(prefix='alttp-file-labels-') as directory:
     p=Path(directory);(p/'test.c').write_text(code)
-    subprocess.run(['cc','-O1','-fsanitize=address,undefined','-I'+str(root/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
+    subprocess.run(['cc','-O1','-fsanitize=address,undefined','-iquote',str(root/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
     subprocess.run([str(p/'test')],check=True)
