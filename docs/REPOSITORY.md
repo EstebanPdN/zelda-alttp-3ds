@@ -29,6 +29,11 @@ not a gameplay change or a new performance claim.
 - File placement: use the table above and the checked
   [layout manifest](repository-layout.json).
 - Repository check: run `python3 scripts/check-repository.py` at the root.
+- Second-screen tables: run `python3 tools/secondscreen/gen_tables.py` to
+  regenerate `engine/src/second_screen_tables.h` from `hud_tables.py`.
+  This step needs only Python. The optional image exporters require the
+  upstream asset tools, local game data, NumPy and Pillow.
+  `render_ui_assets.py` also takes a local marker PNG as its third argument.
 - Release history: use the existing GitHub Releases and immutable version tags.
 
 ## Names and labels

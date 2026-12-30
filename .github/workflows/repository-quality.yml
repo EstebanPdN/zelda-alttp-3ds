@@ -15,3 +15,16 @@ jobs:
         run: |
           python3 scripts/check-repository.py
           git diff --check
+      - name: Verify committed second-screen tables
+        run: |
+          python3 tools/secondscreen/gen_tables.py
+          git diff --exit-code -- engine/src/second_screen_tables.h
+      - name: Exercise persistence, recovery and first boot
+        run: |
+          python3 platform/3ds/tests/run_autosave_recovery_test.py
+          python3 platform/3ds/tests/run_file_store_test.py
+          python3 platform/3ds/tests/run_first_boot_language_test.py
+          python3 platform/3ds/tests/run_runtime_persistence_test.py
+          python3 platform/3ds/tests/run_sram_store_test.py
+          python3 platform/3ds/tests/run_native_file_labels_test.py
+          python3 platform/3ds/tests/run_profile_boot_test.py

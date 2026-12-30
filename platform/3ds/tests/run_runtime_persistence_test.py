@@ -108,7 +108,7 @@ int main(int argc,char **argv) {
 '''
 with tempfile.TemporaryDirectory(prefix='alttp-settings-') as t:
  p=Path(t);(p/'test.c').write_text(code)
- subprocess.run(['cc','-I'+str(r/'engine/src'),'-O1','-fsanitize=address,undefined',str(p/'test.c'),'-o',str(p/'test')],check=True)
+ subprocess.run(['cc','-iquote',str(r/'engine/src'),'-O1','-fsanitize=address,undefined',str(p/'test.c'),'-o',str(p/'test')],check=True)
  for model in range(4):
   cwd=p/str(model);profile=cwd/'profiles/test-rom';profile.mkdir(parents=True)
   (profile/'zelda3.ini').write_text('[General]\nDisplayMode = '+('Auto' if model<2 else 'Original')+'\nWideEdgeMode = '+('Auto' if model<2 else 'Standard')+'\nWideZoom = 1.2\n[Sound]\nEnableAudio = 1\n')

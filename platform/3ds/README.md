@@ -1,6 +1,6 @@
 # Zelda 3DS platform
 
-Native dual-screen Nintendo 3DS frontend, public v3.0.
+Native dual-screen Nintendo 3DS frontend. See [downloads and setup](../../README.md#installation).
 
 ## Console installation
 
@@ -40,7 +40,7 @@ report the selected priority; other thread priorities are retained.
 
 ## Diagnostics
 
-Press `L + R + A` while the issue is visible and attach the dump from:
+Press `L + R + A` while the issue is visible. Keep the full dump private. Find it in:
 
 `sdmc:/3ds/Zelda 3DS/dumps/`
 
@@ -65,8 +65,9 @@ vendored in `third_party/SDL2`.
 bash platform/3ds/build.sh
 ```
 
-Output: `build-3ds/game/zelda3-3ds-v3.0.cia` and `.3dsx`. Packages contain
-configuration and the extraction patch, never ROMs or extracted game assets.
+The build writes `zelda3-3ds.3dsx` to `build-3ds/game/`. With `makerom` and
+`bannertool` available it also writes `zelda3-3ds-v<VERSION>.cia`.
+Packages include the configuration and extraction patch. Supply your own ROM.
 
 HOME Menu metadata:
 

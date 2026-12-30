@@ -96,7 +96,7 @@ int main(int argc,char **argv) {
 '''
 with tempfile.TemporaryDirectory(prefix='alttp-profile-') as t:
  p=Path(t);(p/'test.c').write_text(code)
- subprocess.run(['cc','-I'+str(r/'engine/src'),'-O1','-fsanitize=address,undefined',p/'test.c','-o',p/'test'],check=True)
+ subprocess.run(['cc','-iquote',str(r/'engine/src'),'-O1','-fsanitize=address,undefined',p/'test.c','-o',p/'test'],check=True)
  original='[General]\nDisplayMode = Original\nWideEdgeMode = Standard\nWideZoom = 1.5\n[Sound]\nEnableAudio = 0\n'
  bundled='[General]\nDisplayMode = Wide\nWideEdgeMode = FixedCamera\n'
  cases=['normal','missing','recovery','completed','no-general','duplicate','fault1','fault2','fault2+3','fault3','save','unsupported']

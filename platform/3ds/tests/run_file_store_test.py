@@ -78,5 +78,5 @@ int main(void) {
 '''
 with tempfile.TemporaryDirectory(prefix='alttp-file-store-') as td:
     p=Path(td); (p/'test.c').write_text(code)
-    subprocess.run(['cc','-std=c11','-O1','-fsanitize=address,undefined','-I'+str(root/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
+    subprocess.run(['cc','-std=c11','-O1','-fsanitize=address,undefined','-iquote',str(root/'engine/src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
     subprocess.run([str(p/'test')],cwd=p,check=True)

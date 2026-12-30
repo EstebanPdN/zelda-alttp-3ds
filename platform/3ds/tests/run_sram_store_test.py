@@ -69,5 +69,5 @@ with tempfile.TemporaryDirectory(prefix='alttp-sram-') as directory:
     work = Path(directory)
     (work/'test.c').write_text(code)
     subprocess.run(['cc','-std=c11','-O1','-fsanitize=address,undefined',
-                    '-I'+str(root/'engine/src'),str(work/'test.c'),'-o',str(work/'test')],check=True)
+                    '-iquote',str(root/'engine/src'),str(work/'test.c'),'-o',str(work/'test')],check=True)
     subprocess.run([str(work/'test')],cwd=work,check=True)
