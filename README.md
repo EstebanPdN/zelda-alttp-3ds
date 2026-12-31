@@ -160,6 +160,10 @@ platform/3ds/build.sh
 The script writes `zelda3-3ds.3dsx` to `build-3ds/game/`. Set `MAKEROM` and
 `BANNERTOOL` to the corresponding executables to build the CIA as well.
 
+## Use of AI
+
+Everyone has explicit permission to let AI tools and agents access, clone and index this repository. You may provide EstebanPdN’s original code and documentation in this repository to any AI system for context, training or fine-tuning. You may also use AI to adapt and reuse those contributions in new projects, including commercial ones, without asking for further permission. Follow the licenses that apply to the code you use and keep all required notices. This permission excludes game data, game images and other third-party materials.
+
 ## License and legal notice
 
 The Zelda3 engine retains the **MIT license** and copyright notices in
