@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Generate engine/src/platform/linux/ui_glyphs_cjk.h: the Chinese glyphs the port's own
-screens draw.
+"""Generate engine/src/platform/linux/ui_glyphs_cjk.h: the Chinese and Korean glyphs the
+port's own screens draw.
+
+Hangul is baked from the same files: Fusion Pixel's zh_hans build carries the
+same Hangul as its ko build, and GNU Unifont covers every syllable.
 
 One set: exactly the characters the port's strings use, at the three sizes the
 screens draw (10 and 12 px Fusion Pixel, 16 px GNU Unifont). Text the port does
@@ -90,7 +93,7 @@ def main() -> None:
     root = Path(__file__).resolve().parents[2]
     ui_chars = collect_ui_chars(root)
     if not ui_chars:
-        raise SystemExit('no Chinese characters found in the UI strings')
+        raise SystemExit('no CJK characters found in the UI strings')
     wide_chars = ui_chars
 
     paths = dict(SMALL_SIZES)

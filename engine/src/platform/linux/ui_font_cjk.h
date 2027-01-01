@@ -1,8 +1,8 @@
-// Chinese text on the port's own screens (the bottom screen and the setup
-// views).
+// Chinese and Korean text on the port's own screens (the bottom screen and the
+// setup views).
 //
-// The Latin and Cyrillic letters are small hand-authored patterns; Chinese
-// needs real glyphs, so tools/ui/generate_cjk_glyphs.py bakes exactly the
+// The Latin and Cyrillic letters are small hand-authored patterns; Chinese and
+// Hangul need real glyphs, so tools/ui/generate_cjk_glyphs.py bakes exactly the
 // characters the port's strings use, at the three sizes its screens draw
 // (10 and 12 px Fusion Pixel, 16 px GNU Unifont). Everything here is inline
 // over those tables: the drawers and the tests need no extra translation unit.

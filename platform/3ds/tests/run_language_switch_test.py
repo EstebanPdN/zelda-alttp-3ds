@@ -59,7 +59,7 @@ int main(void) {
       checked++;
       if (strcmp(text, UI_Text(id)) == 0) own_words++;
       // No string may keep an English byte when the language writes in CJK.
-      if (lang == kUiLanguage_Chinese) {
+      if (lang == kUiLanguage_Chinese || lang == kUiLanguage_Korean) {
         const char *p = text;
         while (*p) {
           unsigned cp = decode_utf8(&p);
@@ -120,6 +120,19 @@ int main(void) {
     assert(UiCjk_TopOffset(s, size) == (s == 3 ? -3 : -2));
     assert(UiCjk_TopOffsetFor(latin_top, latin_rows, 16) ==
            (s == 1 ? -4 : s == 2 ? -2 : -3));
+  }
+
+  // Korean wraps at its spaces like Latin text, never inside a word; Chinese
+  // and Japanese may still break between any two characters.
+  {
+    const char *ko = "\xEA\xB0\x80\xEB\x82\x98 \xEB\x8B\xA4\xEB\x9D\xBC";  // 가나 다라
+    const char *space = ko + 6;
+    assert(UiFontIsHangul(ko) && !UiFontIsHangul(space));
+    assert(UiFontBreakAt(space, NULL) == space);
+    assert(UiFontBreakAt(space + 1, space) == space);
+    assert(UiFontBreakAt(space + 4, space) == space);
+    const char *zh = "\xE4\xB8\x8B \xE6\xB0\xB4";  // 下 水
+    assert(UiFontBreakAt(zh + 4, zh + 3) == NULL);
   }
 
   // The selector's own language list: every game language names a menu

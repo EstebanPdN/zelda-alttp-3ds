@@ -3183,7 +3183,7 @@ static bool LanguageUsesPatch(const GameLanguage *language) {
 // appended ('ZCNB' ..., then 'ZCNP' and the pack size): the translation is text
 // and a 16x16 font, which the cartridge's own text engine cannot draw, so there
 // is nothing to parse. The port never runs the cartridge, it reads the same
-// pack a pack-only build ships - see tools/languages/make_zh_bps.py.
+// pack a pack-only build ships - see tools/languages/make_pack_bps.py.
 static const uint8 *CartridgePack(const uint8 *cart, size_t cart_size,
                                   size_t *pack_size) {
   enum { kFooter = 8 };
@@ -5118,7 +5118,7 @@ static int LanguageFromSystem(void) {
   static const struct { u8 system; const char *code; } kMap[] = {
     {CFG_LANGUAGE_ES, "es"}, {CFG_LANGUAGE_PT, "pt"}, {CFG_LANGUAGE_IT, "it"},
     {CFG_LANGUAGE_FR, "fr"}, {CFG_LANGUAGE_DE, "de"}, {CFG_LANGUAGE_RU, "ru"},
-    {CFG_LANGUAGE_JP, "ja"},
+    {CFG_LANGUAGE_JP, "ja"}, {CFG_LANGUAGE_KO, "ko"},
   };
   for (size_t i = 0; i < countof(kMap); i++)
     if (kMap[i].system == language)
@@ -5132,7 +5132,7 @@ static int LanguageFromSystem(void) {
 static bool SetupCanDraw(const char *text) {
   while (text && *text) {
     uint32_t c = SetupNextChar(&text);
-    if (c == ' ' || UiFontJapaneseIndex(c) >= 0)
+    if (c == ' ' || UiFontJapaneseIndex(c) >= 0 || UiCjk_HasGlyph(c))
       continue;
     bool drawn = false;
     for (int row = -2; row < 9 && !drawn; row++)

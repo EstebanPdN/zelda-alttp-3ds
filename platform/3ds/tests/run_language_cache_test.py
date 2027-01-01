@@ -93,9 +93,10 @@ int main(void) {
       {"ru", 0, "Russian", "ru.bps", NULL},
       {"ja", 0, "Japanese", "ja.bps", NULL},
       {"zh", 0, "Chinese", "zh.bps", "zh.bin"},
+      {"ko", 0, "Korean", "ko.bps", "ko.bin"},
     };
     uint8_t small[16] = {'B','P','S','1',0,0,0,0,0,0,0,0,0x12,0x34,0x56,0x78};
-    for (int i = 0; i < 9; i++) {
+    for (int i = 0; i < (int)(sizeof(shipped) / sizeof(shipped[0])); i++) {
       if (shipped[i].patch) Write(shipped[i].patch, small, sizeof(small));
       if (shipped[i].block) Write(shipped[i].block, "pack", 4);
       small[15] = (uint8_t)(0x78 + i);  // every patch has its own tail
@@ -112,7 +113,7 @@ int main(void) {
       if (shipped[i].patch) Write("profile/zelda3_language.sfc", "cart", 4);
       else remove("profile/zelda3_language.sfc");
       assert(ProfileLanguageMatches("profile", &shipped[i]));
-      assert(!ProfileLanguageMatches("profile", &shipped[(i + 1) % 9]));
+      assert(!ProfileLanguageMatches("profile", &shipped[(i + 1) % (int)(sizeof(shipped) / sizeof(shipped[0]))]));
     }
   }
   Write("pt.bps", patch, 7);
@@ -120,7 +121,7 @@ int main(void) {
   patch[0] = '?';
   Write("pt.bps", patch, sizeof(patch));
   assert(!LanguageCacheStamp(&pt, stamp));
-  puts("PASS language cache: nine-language switching, pack schema, legacy marker, missing cartridge and malformed patch");
+  puts("PASS language cache: ten-language switching, pack schema, legacy marker, missing cartridge and malformed patch");
 }
 '''
 with tempfile.TemporaryDirectory(prefix='alttp-language-cache-') as directory:

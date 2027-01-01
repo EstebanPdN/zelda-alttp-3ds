@@ -54,9 +54,13 @@ static void check(int mode,int flags) {
  assert(g_config.features0&kFeatures0_MiscBugFixes);
 }
 int main(void) {
- g_build_language=&kGameLanguages[kGameLanguageCount-1];
- Platform3DS_ApplyConfig(&g_config);
- assert(!strcmp(g_config.language,"zh") && ui_language==kUiLanguage_Chinese);
+ for(int i=kGameLanguageCount-2;i<kGameLanguageCount;i++) {
+  g_build_language=&kGameLanguages[i];
+  Platform3DS_ApplyConfig(&g_config);
+  assert(!strcmp(g_config.language,kGameLanguages[i].code) && ui_language==kGameLanguages[i].menu);
+ }
+ assert(!strcmp(kGameLanguages[kGameLanguageCount-2].code,"zh") && kGameLanguages[kGameLanguageCount-2].menu==kUiLanguage_Chinese);
+ assert(!strcmp(kGameLanguages[kGameLanguageCount-1].code,"ko") && kGameLanguages[kGameLanguageCount-1].menu==kUiLanguage_Korean);
  g_build_language=NULL;
  for(int old=0;old<2;old++)for(int boot=0;boot<3;boot++) {
   g_display_mode=boot;g_config.features0=kFeatures0_MiscBugFixes;

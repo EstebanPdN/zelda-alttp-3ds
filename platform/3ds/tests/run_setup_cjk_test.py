@@ -62,7 +62,25 @@ int main(void) {
     }
   }
   assert(shared>0);
-  printf("PASS setup font family: %u shared characters, both languages, three scales\n", shared);
+  // Hangul has no Japanese glyph: every language draws it from the 16x16 table.
+  unsigned hangul = 0;
+  for (unsigned cp=0xac00; cp<=0xd7a3; cp++) {
+    if (!UiCjk_HasGlyph(cp)) continue;
+    hangul++;
+    assert(UiFontJapaneseIndex(cp) < 0);
+    UI_SetLanguage(kUiLanguage_Korean);
+    for (int scale=1; scale<=3; scale++) {
+      assert(SetupCharWidth(cp,scale)==16);
+      memset(pixels,0,sizeof(pixels));
+      SetupDrawChar(0,cp,4,12,scale,1);
+      const uint16_t *rows=UiCjk_RowsFor(cp);
+      int top=scale==1 ? -4 : scale==2 ? -2 : -3;
+      for (int row=0; row<16; row++) for (int col=0; col<16; col++)
+        assert(pixels[12+top+row][4+col]==!!(rows[row]&(1<<(15-col))));
+    }
+  }
+  assert(hangul>0);
+  printf("PASS setup font family: %u shared characters, both languages, %u Hangul syllables, three scales\n", shared, hangul);
 }
 '''
 with tempfile.TemporaryDirectory(prefix='alttp-setup-cjk-') as directory:
