@@ -18,7 +18,7 @@ typedef struct GameLanguage {
 static const GameLanguage kGameLanguages[] = {
   { "en", kUiLanguage_English,    "ENGLISH",   NULL, NULL },
   { "es", kUiLanguage_Spanish,    "ESPAÑOL",   "romfs:/languages/es.bps", NULL },
-  { "pt", kUiLanguage_Portuguese, "PORTUGUÊS", "romfs:/languages/pt.bps", NULL },
+  { "pt", kUiLanguage_Portuguese, "PORTUGUÊS (BR)", "romfs:/languages/pt.bps", NULL },
   { "it", kUiLanguage_Italian,    "ITALIANO",  "romfs:/languages/it.bps", NULL },
   { "fr", kUiLanguage_French,     "FRANÇAIS",  "romfs:/languages/fr.bps", NULL },
   { "de", kUiLanguage_German,     "DEUTSCH",   "romfs:/languages/de.bps", NULL },
