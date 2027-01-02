@@ -197,7 +197,7 @@ END_LETTERS = {
 }
 
 
-def decompress(data):
+def decompress(data, limit=0x600):
     out, i = bytearray(), 0
     while data[i] != 255:
         cmd = data[i]; i += 1
@@ -218,8 +218,8 @@ def decompress(data):
             out.extend(data[i+k % 2] for k in range(n)); i += 2
         else:
             out.extend((data[i] + k) & 255 for k in range(n)); i += 1
-        if len(out) > 0x600:
-            raise ValueError('Ending sprite exceeds its sheet')
+        if len(out) > limit:
+            raise ValueError('Graphics exceed their sheet')
     return out, i + 1
 
 
