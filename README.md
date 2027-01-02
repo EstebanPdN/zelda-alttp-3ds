@@ -1,10 +1,10 @@
 <h1 align="center">A Link to the Past 3DS</h1>
 
 <p align="center">
-  <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases"><img src="https://img.shields.io/github/v/release/EstebanPdN/zelda-alttp-3ds?include_prereleases&amp;sort=date&amp;display_name=tag&amp;label=release&amp;color=207451" alt="Newest release including prereleases" height="22"></a>
+  <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Festebanpdn.github.io%2Fdata%2Fport-downloads.json&amp;query=%24.alttp.versions%5B0%5D.tag&amp;label=release&amp;color=207451&amp;cacheSeconds=3600" alt="Latest release including prereleases" height="22"></a>
   <a href="#download-and-installation"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Festebanpdn.github.io%2Fforge-store.html&amp;query=%28%2F%2F%2A%5B%40data-store-repo%3D%27EstebanPdN%2Fzelda-alttp-3ds%27%5D%2F%2F%2A%5B%40class%3D%27store-chip+is-console%27%5D%29%5B1%5D&amp;label=platform&amp;color=466982" alt="3DS compatibility in the Forge catalog" height="22"></a>
   <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases"><img src="https://img.shields.io/github/downloads/EstebanPdN/zelda-alttp-3ds/total?label=downloads&amp;color=29698A" alt="Downloads of all GitHub release assets, including checksums and QR codes" height="22"></a>
-  <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases/latest"><img src="https://img.shields.io/github/v/release/EstebanPdN/zelda-alttp-3ds?label=stable&amp;display_name=tag" alt="Latest stable release" height="22"></a>
+  <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/issues"><img src="https://img.shields.io/github/issues/EstebanPdN/zelda-alttp-3ds?label=issues&amp;color=7559A2" alt="Open issues" height="22"></a>
   <a href="https://github.com/EstebanPdN/zelda-alttp-3ds"><img src="https://img.shields.io/github/stars/EstebanPdN/zelda-alttp-3ds?style=flat&amp;color=a56c19&amp;label=stars" alt="GitHub stars" height="22"></a>
 </p>
 
@@ -13,16 +13,16 @@
 </p>
 
 <p align="center">
-  <strong>Return to Hyrule. Keep the map close.</strong><br>
-  A Link to the Past, adapted for two Nintendo 3DS screens.
+  <strong>A native port of <em>The Legend of Zelda: A Link to the Past</em> for Old and New Nintendo 3DS.</strong>
 </p>
 
 <p align="center">
   <a href="#download-and-installation">Download</a> ·
   <a href="#features">Features</a> ·
-  <a href="#documentation">Documentation</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="#community-and-bug-reports">Community</a>
+  <a href="#controls">Controls</a> ·
+  <a href="#building">Build guide</a> ·
+  <a href="#credits">Credits</a> ·
+  <a href="#community-and-bug-reports">Bug reports</a>
 </p>
 
 <p align="center">
@@ -32,79 +32,43 @@
   <a href="https://www.patreon.com/c/EstebanPdN"><img src="docs/images/patreon.svg" alt="Support on Patreon" width="216" height="46"></a>
 </p>
 
-<!-- <a href="https://ko-fi.com/estebanpdn"><img src="docs/images/kofi.svg" alt="Support EstebanPdN on Ko-fi" width="190" height="46"></a> -->
+<p align="center">This project was developed with the help of <a href="https://openai.com/codex/">OpenAI Codex</a> and <a href="https://claude.com/product/claude-code">Claude Code</a>.</p>
 
-Nintendo 3DS dual-screen port of Zelda3.
-
-This project was developed with the help of [OpenAI Codex](https://openai.com/codex/) and [Claude Code](https://claude.com/product/claude-code). Learn more about the development process [here](AI_DEVELOPMENT.md).
-
-This project is based on open-source work from:
-
-- Original reverse-engineered Zelda3 engine: https://github.com/snesrev/zelda3
-- Android port base: https://github.com/Waterdish/zelda3-android
-- Dual-screen Android branch used as the 3DS source base:
-  https://github.com/samyost1/zelda3-android
-
-No ROM or extracted game asset package is distributed in this repository. Each
-user must provide their own legally obtained USA, unheadered ROM on their own
-3DS SD card.
-
-Version [4.1](docs/v4.1.md) adds Japanese game and menus, direct `.zspr` skins,
-language corrections and fixes for WIDE, maps, menus and new randomizer seeds.
-Experimental [4.2-E2](docs/v4.2-E2.md) adds Simplified Chinese and revised WIDE scenery. Stable 4.1 remains available.
-The development version supports nine languages, character mods, a native randomizer and
-fifteen quality-of-life options.
-See [development and build boundaries](docs/development.md) for source organization
-and the disabled developer scenarios.
+<a id="feature-details"></a>
 
 ## Features
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><strong>Return to Hyrule</strong><br>A native dual-screen adaptation based on Zelda3 and its Android ports.</td>
-    <td width="50%" valign="top"><strong>Made for two screens</strong><br>400×240 gameplay above; live maps, gear, items and touch settings below.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Choose your view</strong><br>Wide, stretched and original presentation, with persistent per-ROM settings and turbo options.</td>
-    <td width="50%" valign="top"><strong>Keep it current</strong><br>Stable / Pre-release updates, on-device ROM extraction and quick diagnostic checkpoints.</td>
-  </tr>
-</table>
+Explore Hyrule on the upper screen. The touch screen follows Link on the world map and shows dungeon floors, equipment and items.
 
-### Feature details
+<p align="center">
+  <img src="https://raw.githubusercontent.com/EstebanPdN/estebanpdn.github.io/8a0bf8b0bfa7a591c1e2abbf6f262931583fd488/public/assets/captures/a-link-to-the-past/v4-light-world.webp" alt="The Light World on the upper screen and the live map on the lower screen" width="720">
+</p>
 
-- Top screen: 400x240 gameplay.
-- Bottom screen: 320x240 live map, dungeon map, gear view, item selection and
-  touch settings.
-- First launch extracts `zelda3_assets.dat` locally from the user's ROM.
-- Display modes: wide mod, stretched original and original aspect.
-- Turbo speed: off, x2, x3, x4 or x5.
-- New 3DS: ZL or C-stick can hold turbo when turbo is enabled.
-- Quick diagnostics: press `L + R + A` to create a dump with memory files,
-  physical 400x240/320x240 screen captures, raw display framebuffers and a
-  validated `load-state.bin` checkpoint. Audio pauses during capture and a
-  `DUMP SAVED` notice confirms complete success on the top screen.
-- Developer settings can load the newest dump checkpoint for the active ROM
-  profile and optionally show the current FPS on the top screen.
-- PICA200/Citro2D presentation for both screens with nearest-neighbor sampling
-  and RGB565 display output.
-- PICA200 GPU rendering on Old 3DS, with automatic software fallback for
-  unsupported effects. New 3DS uses its existing CPU renderer.
-- Native 400x240 WIDE mode, fixed-camera edge corrections and persistent
-  per-ROM display, zoom, turbo and control settings.
-- Responsive map controls and independent heart updates on Old 3DS.
-- Fixed-step 60 Hz gameplay timing with bounded catch-up instead of making
-  game speed depend on when a VBlank wait returns.
-- Parallel PPU scanline rendering on Core 0 and Core 1, plus Core 2 on New 3DS,
-  with persistent tile-row caches and frame-time diagnostics in quick dumps.
-- HOME Menu banner uses a lightweight custom CGFX 3D logo model with the
-  supplied hover sound converted to a short PCM WAV.
+- Switch between widescreen, stretched and original proportions. Each ROM keeps its own settings.
+- Load `.zspr` character skins and generate randomizer seeds on the console.
+- Set turbo from 2× to 5×. On New 3DS, hold ZL or the C-Stick to use it.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/EstebanPdN/estebanpdn.github.io/8a0bf8b0bfa7a591c1e2abbf6f262931583fd488/public/assets/captures/a-link-to-the-past/17-mods.webp" alt="Character mods on the 3DS" width="48%">
+  <img src="https://raw.githubusercontent.com/EstebanPdN/estebanpdn.github.io/8a0bf8b0bfa7a591c1e2abbf6f262931583fd488/public/assets/captures/a-link-to-the-past/19-randomizer.webp" alt="Randomizer settings on the 3DS" width="48%">
+</p>
+
+<a id="controls"></a>
+
+<details>
+<summary>Controls and shortcuts</summary>
+
+Move with the D-Pad or Circle Pad. Tap the map, gear and inventory tabs to change the lower screen. Use **Settings** to save controls, zoom and turbo speed for each ROM. See the [3DS controls guide](platform/3ds/README.md).
+
+</details>
 
 <a id="installation"></a>
+<a id="releases"></a>
 
 ## Download and installation
 
 <p align="center">
-  <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.1"><strong>Stable v4.1</strong></a> · <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases/latest">Latest stable release</a>
+  <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.1"><strong>v4.1 files and release notes</strong></a> · <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases/latest">Latest stable release</a>
 </p>
 
 <p align="center">
@@ -112,31 +76,39 @@ and the disabled developer scenarios.
   <a href="https://github.com/EstebanPdN/zelda-alttp-3ds/releases/download/v4.1/zelda3-3ds-v4.1.3dsx"><img src="docs/images/download-3dsx.svg" alt="Download Homebrew Launcher 3DSX" width="210" height="46"></a>
 </p>
 
-Install the CIA, then create this directory on the SD card:
+Use your own **USA, unheadered SNES ROM**. Both downloads support Old and New 3DS.
 
-```text
-sdmc:/3ds/Zelda 3DS/
+1. Install the CIA with FBI or put the 3DSX in `sdmc:/3ds/` for the Homebrew Launcher.
+2. Put `zelda3.sfc` in `sdmc:/3ds/Zelda 3DS/`. Other `.sfc` and `.smc` filenames also work.
+3. Start the game. It creates `zelda3_assets.dat` from your ROM on the SD card.
+
+**No sound?** Open the Luma3DS Rosalina menu and choose **Miscellaneous options → Dump DSP firmware**. This creates `sdmc:/3ds/dspfirm.cdc`.
+
+<a id="updates"></a>
+
+Save before opening **Settings → Update**. Choose **Stable** or **Pre-release**, read the changes, then select **Download Update**. Reopen the game when it finishes.
+
+[Stable v4.1](docs/v4.1.md) adds Japanese and direct skin loading. [Experimental v4.2-E2](https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.2-E2) adds Simplified Chinese and [widescreen fixes](docs/v4.2-E2.md). [Changelog](CHANGELOG.md)
+
+## Powered by CitroGX
+
+The development build uses [CitroGX](https://github.com/EstebanPdN/CitroGX) to draw the SNES backgrounds, sprites and overlays on the 3DS GPU. The stable v4.1 download uses the earlier renderer. [Rendering notes](https://github.com/EstebanPdN/CitroGX/pull/5)
+
+## Building
+
+Install devkitARM, libctru and 3ds-cmake under `DEVKITPRO`. The build uses the included SDL2 source in `third_party/SDL2` and the prebuilt HOME Menu banner in `platform/3ds/assets`.
+
+```sh
+platform/3ds/build.sh
 ```
 
-Place a legally obtained USA, unheadered ROM there. The preferred filename is
-`zelda3.sfc`, but the setup also accepts other `.sfc` or `.smc` filenames.
+The script writes `zelda3-3ds.3dsx` to `build-3ds/game/`. Set `MAKEROM` and
+`BANNERTOOL` to the corresponding executables to build the CIA as well.
 
-Audio requires:
+<a id="documentation"></a>
 
-```text
-sdmc:/3ds/dspfirm.cdc
-```
-
-Luma3DS can create this file from the console's own firmware through Rosalina's
-`Dump DSP firmware` command.
-
-## Releases
-
-[Stable v4.1](https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.1) · [Experimental v4.2-E2](https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.2-E2) · [Changelog](CHANGELOG.md)
-
-The v4.1 release includes a CIA, a 3DSX, checksums and an FBI QR code.
-
-## Documentation
+<details>
+<summary>Documentation and guides</summary>
 
 | Guide | Purpose |
 | --- | --- |
@@ -146,30 +118,13 @@ The v4.1 release includes a CIA, a 3DSX, checksums and an FBI QR code.
 | [Building](#building) | Toolchain, SDL2 source and CIA packaging. |
 | [Changelog](CHANGELOG.md) | Version history and changes. |
 
-## Building
+</details>
 
-Requirements:
+[Development notes](docs/development.md) · [How I developed this project](AI_DEVELOPMENT.md)
 
-- devkitARM, libctru and 3ds-cmake under `DEVKITPRO`
-- `makerom` and `bannertool` for CIA packaging
-- the vendored SDL2 source in `third_party/SDL2`
-- `banner.cgfx` is prebuilt in `platform/3ds/assets`; it was generated from
-  the supplied 2.0 Blender logo model.
+<a id="license-and-legal-notice"></a>
 
-Build:
-
-```sh
-platform/3ds/build.sh
-```
-
-The script writes `zelda3-3ds.3dsx` to `build-3ds/game/`. Set `MAKEROM` and
-`BANNERTOOL` to the corresponding executables to build the CIA as well.
-
-## Use of AI
-
-Everyone has explicit permission to let AI tools and agents access, clone and index this repository. You may provide EstebanPdN’s original code and documentation in this repository to any AI system for context, training or fine-tuning. You may also use AI to adapt and reuse those contributions in new projects, including commercial ones, without asking for further permission. Follow the licenses that apply to the code you use and keep all required notices. This permission excludes game data, game images and other third-party materials.
-
-## License and legal notice
+## License
 
 The Zelda3 engine retains the **MIT license** and copyright notices in
 [engine/LICENSE.txt](engine/LICENSE.txt), which also contains the Opus notice.
@@ -184,7 +139,7 @@ Users are responsible for providing their own legally obtained compatible ROM.
 
 ## Credits
 
-This port builds on **snesrev**, **Waterdish**, **samyost1** and **JeodC**.
+This port builds on [snesrev](https://github.com/snesrev/zelda3), [Waterdish](https://github.com/Waterdish/zelda3-android), [samyost1](https://github.com/samyost1/zelda3-android) and **JeodC**.
 Thanks to [999sian](https://github.com/999sian), [arth78](https://github.com/arth78), [Archaistic](https://github.com/Archaistic) and everyone who submitted
 patches, tested builds, opened issues or suggested improvements.
 
@@ -197,44 +152,10 @@ See **[full credits and contribution links](CREDITS.md)** for the PR authors,
 reporters, the community pack's original creators, the six bundled skin artists,
 translation teams, randomizer sources and other reused work.
 
-## Updates
-
-In Settings > Update, choose Stable or Pre-release. Tap the release name to
-read its changelog on the top screen, with Prev/Next below for more pages.
-Choose Download Update and confirm installation, then reopen the game.
-Save in-game before installing. Startup checks also indicate newer releases.
-
-Version [v4.1](https://github.com/EstebanPdN/zelda-alttp-3ds/releases/tag/v4.1)
-is the latest stable release. Select the Stable channel to install it.
-
-Settings is Screen, Turbo Speed, Developer, Update, Restart. Restart returns to
-the startup home and starts the game fresh; existing saves remain.
-
-Version 3.1 uses the native HID contact flag for touch press and release detection,
-including startup and releases with residual coordinates. Physical coordinates
-remain protected from SDL viewport transforms. The last 32 touch selections
-are included in diagnostic dumps. Use the FBI QR if touch controls prevent
-opening Update.
-
 <a id="bug-reports"></a>
 
 ## Community and bug reports
 
-[Join the project Discord](https://estebanpdn.github.io/discord) for updates, testing,
-suggestions and support. Use [GitHub issues](https://github.com/EstebanPdN/zelda-alttp-3ds/issues)
-for reproducible reports, including your version, console model and steps to
-reproduce the problem.
+[Join the Discord](https://estebanpdn.github.io/discord) for help. [Open an issue](https://github.com/EstebanPdN/zelda-alttp-3ds/issues) with your console model, version and steps to reproduce the problem.
 
-Press `L + R + A` while the issue is visible. Captures go to
-`sdmc:/3ds/Zelda 3DS/dumps/`. They include memory and a loadable game state.
-Keep full dumps private. Review screenshots and logs before sharing them.
-
----
-
-<p align="center">
-  <a href="https://estebanpdn.github.io/">Esteban’s Forge</a> ·
-  <a href="https://estebanpdn.github.io/discord">Discord</a> ·
-  <a href="#documentation">Documentation</a> ·
-  <a href="#license-and-legal-notice">License and notices</a><br>
-  <sub>An independent fan project. Game names and content belong to their respective owners.</sub>
-</p>
+Press **L + R + A** while the issue is visible. Wait for **DUMP SAVED**. Reports under `sdmc:/3ds/Zelda 3DS/dumps/` include memory, screenshots and a checkpoint. Keep full dumps private. Review screenshots and logs before sharing them.
